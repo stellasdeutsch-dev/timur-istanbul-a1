@@ -202,7 +202,7 @@
 
   R.task = function (b) {
     return '<section class="sec task" id="' + b.id + '"><div class="wrap task__grid">' +
-      notchCard('<h2 class="metal task__title">' + esc(b.label) + STAR + '</h2><p>' + md(b.text) + '</p>' + (b.pains ? '<ul class="pains">' + b.pains.map(function (t) { return '<li>' + ic('minus') + '<span>' + md(t) + '</span></li>'; }).join('') + '</ul>' : '') + '<p class="task__after">' + md(b.after) + '</p>', 'task__card') +
+      notchCard('<h2 class="metal task__title">' + esc(b.label) + STAR + '</h2><p>' + md(b.text) + '</p>' + (b.pains ? '<ul class="pains">' + b.pains.map(function (t, i) { return '<li>' + (b.emoji && b.emoji[i] ? '<span class="pains__emoji" aria-hidden="true">' + b.emoji[i] + '</span>' : ic('minus')) + '<span>' + md(t) + '</span></li>'; }).join('') + '</ul>' : '') + '<p class="task__after">' + md(b.after) + '</p>', 'task__card') +
       '<div class="task__shot"><div class="phone phone--tilt">' + img(b.shot) + '</div></div>' +
       '</div></section>';
   };
