@@ -8,6 +8,7 @@ window.SITE = {
     "test": "https://stellasdeutsch-dev.github.io/alterna-demo/level-test/",
     "book": "https://drive.google.com/file/d/1I9Tc0AYHBa5PK9IC-Qn0wRhIU2fAdqsy/view",
     "ask": "https://t.me/timur_turkish",
+    "pay": "https://app.lava.top/products/2cdbb9f8-e65b-443e-8d2c-4fea4c121e41",
     "ig1": "https://www.instagram.com/timur.turkish/",
     "ig2": "https://www.instagram.com/tima.turkish/"
   },
@@ -305,13 +306,14 @@ window.SITE = {
             "Подборки ресурсов и бонусы"
           ],
           "icons": ["layers", "target", "book", "cards", "calendar", "film"],
-          "button": { "label": "Спросить в Telegram", "link": "ask" },
+          "button": { "label": "Оплатить доступ", "link": "pay" },
+          "extra": { "label": "Спросить в Telegram", "link": "ask", "icon": "telegram" },
           "note": "Обновления **бесплатно**",
           "pay": {
             "title": "Как оплатить",
             "items": [
               "Оплата через LavaTop картами **Kaspi, Halyk, Freedom**.",
-              "За ссылкой на оплату напиши Тимуру в Telegram."
+              "Если что-то не получается с оплатой, напиши Тимуру в Telegram."
             ]
           }
         }
