@@ -333,7 +333,6 @@ window.SITE = {
     { "type": "marquee", "footer": true }
   ],
 
-  "buybar": { "name": "Alterna Turkish", "sub": "Первая неделя бесплатно", "label": "Начать бесплатно", "link": "start" },
   "footer": "© 2026 Alterna Turkish · Тимур",
   "footerLinks": [
     { "label": "@timur.turkish", "href": "https://www.instagram.com/timur.turkish/" },

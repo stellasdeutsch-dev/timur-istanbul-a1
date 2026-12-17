@@ -1,5 +1,5 @@
 /* Сборщик страницы (шаблон №06): читает window.SITE из content.js и рисует блоки.
-   Блок gift и нижняя плашка добавлены для Alterna Turkish. */
+   Блок gift добавлен для Alterna Turkish. */
 (function () {
   var S = window.SITE, D = document;
   var PAGE = D.body.getAttribute('data-page') || 'full';
@@ -259,9 +259,6 @@
   function gift(g) {
     return '<div class="gift"><a class="btn gift__btn" href="' + esc(link(g.link)) + '"' + ext(link(g.link)) + '><span class="btn__glow" aria-hidden="true"></span>' + ic('book', 'btn__ic') + '<span class="btn__t">' + esc(g.label) + '</span>' + ic('download', 'btn__ic') + '</a><p class="gift__note">' + ic('doc') + '<span>' + esc(g.note) + '</span></p></div>';
   }
-  function buybar(x) {
-    return '<div class="buybar"><p class="buybar__t"><b>' + esc(x.name) + '</b><span>' + esc(x.sub) + '</span></p><a class="buybar__btn" href="' + esc(link(x.link)) + '"' + ext(link(x.link)) + '>' + esc(x.label) + ic('fire') + '</a></div>';
-  }
   function monthAhead(n) {
     var m = ['в январе', 'в феврале', 'в марте', 'в апреле', 'в мае', 'в июне', 'в июле', 'в августе', 'в сентябре', 'в октябре', 'в ноябре', 'в декабре'];
     var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + n);
@@ -271,7 +268,7 @@
   /* ---------- сборка ---------- */
   D.documentElement.lang = S.lang;
   var html = '<div class="top">' + R.header() + '<main>' + S.blocks.filter(visible).map(function (b) { return R[b.type] ? R[b.type](b) : ''; }).join('') + '</main>' +
-    '<footer class="ftr"><div class="wrap">' + (S.footerNote ? '<p class="ftr__note">' + esc(S.footerNote) + '</p>' : '') + (S.footerLinks ? '<p class="ftr__links">' + S.footerLinks.map(function (l) { return '<a href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>'; }).join('') + '</p>' : '') + '<p>' + esc(S.footer) + '</p></div></footer></div>' + buybar(S.buybar);
+    '<footer class="ftr"><div class="wrap">' + (S.footerNote ? '<p class="ftr__note">' + esc(S.footerNote) + '</p>' : '') + (S.footerLinks ? '<p class="ftr__links">' + S.footerLinks.map(function (l) { return '<a href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>'; }).join('') + '</p>' : '') + '<p>' + esc(S.footer) + '</p></div></footer></div>';
   D.getElementById('app').innerHTML = html;
 
   /* ---------- меню на телефоне ---------- */
@@ -312,16 +309,6 @@
     var r = chk.results, note = form.querySelector('.check__note');
     note.innerHTML = ok === chk.fields.length ? md(r.all) : md(ok ? r.some : r.none) + esc(right.join('; '));
   });
-
-  /* ---------- нижняя плашка покупки: видна между первым экраном и ценой ---------- */
-  var bar = D.querySelector('.buybar');
-  function barState() {
-    var h = window.innerHeight;
-    function onScreen(sel) { var el = D.querySelector(sel); if (!el) return false; var r = el.getBoundingClientRect(); return r.top < h && r.bottom > 0; }
-    var cta = D.querySelector('.hero__cta').getBoundingClientRect();
-    bar.classList.toggle('on', cta.bottom < 0 && !onScreen('#price') && !onScreen('#end') && !onScreen('.ftr'));
-  }
-  addEventListener('scroll', barState, { passive: true }); addEventListener('resize', barState); barState();
 
   /* ---------- счётчики ---------- */
   var nums = D.querySelectorAll('[data-count]');
