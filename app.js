@@ -226,6 +226,13 @@
       '<div class="shots__cta">' + btn(b.cta.label, link(b.cta.link)) + '</div></div></section>';
   };
 
+  R.devices = function (b) {
+    var items = b.items.map(function (s) {
+      return '<figure class="dev"><div class="dev__pic">' + img({ src: s.src, w: s.w, h: s.h, alt: s.cap.replace(/\*\*/g, '') }) + '</div><figcaption>' + md(s.cap) + '</figcaption></figure>';
+    }).join('');
+    return '<section class="sec devs" id="' + b.id + '"><div class="wrap">' + head(b.script, b.title) + '<div class="devs__grid">' + items + '</div></div></section>';
+  };
+
   R.levels = function (b) {
     return '<section class="sec levels" id="' + b.id + '"><div class="wrap">' + head(b.script, b.title) + (b.text ? '<p class="lead">' + md(b.text) + '</p>' : '') + '<div class="levels__grid levels__grid--' + b.items.length + '">' +
       b.items.map(function (it) { return '<div class="lvl">' + (it.icon ? '<span class="lvl__ic">' + ic(it.icon) + '</span>' : '') + '<span class="lvl__tag">' + esc(it.tag) + '</span><h3 class="lvl__title">' + esc(it.title) + '</h3><p>' + md(it.text) + '</p></div>'; }).join('') +
@@ -325,7 +332,7 @@
 
   /* ---------- появление при прокрутке ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
-    var els = D.querySelectorAll('.sh, .lead, .bc, .notch, .acard, .shot, .lvl, .calc__ring, .rules__col li, .qa, .collage__it, .chips li, .price__list li, .calc__list li, .phone--tilt, .price__sum, .pains li');
+    var els = D.querySelectorAll('.sh, .lead, .bc, .notch, .acard, .shot, .dev, .lvl, .calc__ring, .rules__col li, .qa, .collage__it, .chips li, .price__list li, .calc__list li, .phone--tilt, .price__sum, .pains li');
     els.forEach(function (el) { var sib = el.parentNode ? [].indexOf.call(el.parentNode.children, el) : 0; el.style.transitionDelay = Math.min(sib, 7) * 80 + 'ms'; });
     els.forEach(function (el) { el.classList.add('rv'); });
     var io = new IntersectionObserver(function (en) {
