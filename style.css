@@ -566,7 +566,7 @@ button { font: inherit; color: inherit; }
 .pains li:hover { border-color: var(--peach-1); transform: translateX(3px); }
 .pains .ic { font-size: 18px; color: var(--peach-1); margin-top: 1px; }
 .pains li { align-items: center; }
-.pains__emoji { flex: 0 0 26px; width: 26px; font-size: 20px; line-height: 1; text-align: center; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.pains__emoji { flex: 0 0 30px; width: 30px; height: 30px; object-fit: contain; }
 
 /* отзывы */
 .reviews { overflow: hidden; }

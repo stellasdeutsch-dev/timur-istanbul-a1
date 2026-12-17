@@ -80,7 +80,7 @@ window.SITE = {
         "Duolingo, YouTube, тетрадка, а **прогресса нет**",
         "Турки слышат акцент и **сразу переходят на английский**"
       ],
-      "emoji": ["👂", "⏳", "🏥", "🧠", "📉", "💬"],
+      "emoji": ["media/em-ear.webp", "media/em-clock.webp", "media/em-hospital.webp", "media/em-brain.webp", "media/em-repeat.webp", "media/em-chat.webp"],
       "shot": { "src": "media/ph-plan.webp", "w": 780, "h": 1688, "alt": "План уровней A0–C1 на телефоне" },
       "after": "В Alterna платформа сама показывает, **что учить сегодня и что повторить первым**."
     },
