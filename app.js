@@ -253,7 +253,7 @@
         '<ul class="price__list">' + c.list.map(function (t, j) { return '<li>' + chip((c.icons && c.icons[j]) || 'check') + '<span>' + esc(t) + '</span></li>'; }).join('') + '</ul>' +
         btn(c.button.label, link(c.button.link), 'btn--block') +
         (c.extra ? '<a class="ghost" href="' + esc(link(c.extra.link)) + '" target="_blank" rel="noopener">' + ic(c.extra.icon || 'telegram') + esc(c.extra.label) + '</a>' : '') +
-        '<p class="price__note">' + md(c.note) + '</p>' +
+        (c.note ? '<p class="price__note">' + md(c.note) + '</p>' : '') +
         (c.pay ? '<details class="pay"><summary><span>' + esc(c.pay.title) + '</span>' + ic('plus') + '</summary><ul>' + c.pay.items.map(function (t) { return '<li>' + md(t) + '</li>'; }).join('') + '</ul></details>' : ''), 'price__card');
     }).join('');
     return '<section class="sec price" id="' + b.id + '"><div class="price__bg" style="background-image:url(' + src('media/cinema.webp') + ')" aria-hidden="true"></div><div class="wrap">' + head(b.script, b.title) + '<div class="price__grid">' + cards + '</div></div></section>';
