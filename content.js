@@ -293,7 +293,7 @@ window.SITE = {
         },
         {
           "name": "Alterna в Notion",
-          "price": "$29.90",
+          "price": "30 €",
           "sub": "один раз, доступ навсегда",
           "list": [
             "Две платформы: A0-A1-A2 и B1-B2-C1",
